@@ -3,40 +3,864 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <title>Chat</title>
+    <title>Happy Birthday Parijat ðŸŽ‚</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
-        
+
         html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             position: fixed;
         }
-        
-        iframe {
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+            touch-action: pan-y;
+        }
+
+        /* ===== CUSTOM CURSOR (Desktop Only) ===== */
+        @media (min-width: 769px) {
+            body {
+                cursor: none;
+            }
+            
+            .custom-cursor {
+                width: 20px;
+                height: 20px;
+                border: 2px solid #FFD700;
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition: all 0.1s ease;
+                mix-blend-mode: difference;
+            }
+
+            .cursor-follower {
+                width: 40px;
+                height: 40px;
+                border: 1px solid rgba(255, 215, 0, 0.3);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9998;
+                transition: all 0.15s ease;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .custom-cursor, .cursor-follower {
+                display: none !important;
+            }
+        }
+
+        /* ===== PAGE STRUCTURE ===== */
+        .page {
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            padding: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* ===== PAGE 1: CINEMATIC INTRO ===== */
+        #page1 {
+            background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);
+        }
+
+        .intro-container {
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .glitch-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF6347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .subtitle {
+            font-size: clamp(0.9rem, 3vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            padding: 0 10px;
+        }
+
+        .premium-btn {
+            padding: clamp(12px, 3vw, 20px) clamp(30px, 8vw, 60px);
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            background: transparent;
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .premium-btn::before {
+            content: '';
             position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            transition: left 0.5s ease;
+        }
+
+        .premium-btn:active,
+        .premium-btn:hover {
+            background: #FFD700;
+            color: #000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* ===== PAGE 2: INTERACTIVE CAKE CUTTING ===== */
+        #page2 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        .cake-container {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .cake-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .cake-instruction {
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0 10px;
+        }
+
+        .cake-canvas-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: 1rem auto;
+            width: 100%;
+        }
+
+        #cakeCanvas {
+            border: 3px solid rgba(255, 215, 0, 0.5);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            touch-action: none;
+        }
+
+        .pieces-counter {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            margin-top: 1rem;
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        .roast-bubble {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            padding: clamp(15px, 4vw, 25px);
+            border-radius: 15px;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            line-height: 1.5;
+        }
+
+        /* ===== PAGE 3: RIZZ MISSION ===== */
+        #page3 {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 25%, #c44569 50%, #556270 100%);
+        }
+
+        .final-container {
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .legendary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            animation: glow 2s ease-in-out infinite;
+            line-height: 1.1;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 215, 0, 1); }
+        }
+
+        .mission-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: clamp(20px, 5vw, 40px);
+            margin: 2rem 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .mission-title {
+            font-size: clamp(1.3rem, 5vw, 2.2rem);
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .progress-outer {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            height: clamp(35px, 8vw, 50px);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .progress-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b6b, #FFD700, #4ecdc4);
+            border-radius: 50px;
+            transition: width 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+        }
+
+        .rizz-btn {
+            padding: clamp(15px, 4vw, 25px) clamp(35px, 8vw, 70px);
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            margin: 10px;
+        }
+
+        .rizz-btn:active {
+            transform: scale(0.98);
+        }
+
+        .rizz-status {
+            font-size: clamp(0.9rem, 3vw, 1.3rem);
+            margin-top: 1rem;
+            color: #FFD700;
+            font-weight: 600;
+            min-height: 30px;
+        }
+
+        .ink-btn {
+            margin-top: 2rem;
+            padding: clamp(12px, 3vw, 20px) clamp(30px, 8vw, 60px);
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #fff;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .ink-btn:active {
+            background: #fff;
+            color: #000;
+            transform: scale(0.98);
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: none;
-            display: block;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: clamp(30px, 8vw, 60px);
+            border-radius: 25px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            animation: modalPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes modalPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION DOTS ===== */
+        .nav-dots {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #FFD700;
+            transform: scale(1.4);
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .page {
+                padding: 15px;
+            }
+
+            .premium-btn, .rizz-btn, .ink-btn {
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .nav-dots {
+                right: 10px;
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+                margin: 12px 0;
+            }
         }
     </style>
 </head>
 <body>
-    <iframe
-        src="https://www.chatbase.co/chatbot-iframe/WtLbQ7UMPxb6n3Xeu6ubw"
-        title="Chat"
-        allow="microphone"
-    ></iframe>
+    <!-- Custom Cursor (Desktop Only) -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="goToPage(1)"></div>
+        <div class="dot" onclick="goToPage(2)"></div>
+        <div class="dot" onclick="goToPage(3)"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-js" id="particles"></div>
+
+    <!-- ===== PAGE 1: CINEMATIC INTRO ===== -->
+    <div class="page active" id="page1">
+        <div class="intro-container">
+            <h1 class="glitch-text">HAPPY BIRTHDAY<br>PARIJAT</h1>
+            <p class="subtitle">I'm fashionably late... but spectacularly dramatic ðŸŽ­</p>
+            <button class="premium-btn" onclick="goToPage(2)">
+                Enter Experience âœ¨
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== PAGE 2: INTERACTIVE CAKE CUTTING ===== -->
+    <div class="page" id="page2">
+        <div class="cake-container">
+            <h2 class="cake-title">Cut Your Birthday Cake! ðŸŽ‚</h2>
+            <p class="cake-instruction">Tap or click to slice the cake pieces</p>
+            
+            <div class="cake-canvas-wrapper">
+                <canvas id="cakeCanvas" width="400" height="400"></canvas>
+            </div>
+            
+            <div class="pieces-counter" id="pieceCounter">Pieces Cut: 0 / 8</div>
+            
+            <div class="roast-bubble" id="roastBubble">
+                Bro survived another year without Ink noticing ðŸ’€
+            </div>
+            
+            <button class="premium-btn" onclick="changeRoast()">
+                Change Roast ðŸ”¥
+            </button>
+            
+            <button class="premium-btn" onclick="goToPage(3)">
+                Continue to Mission â†’
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== PAGE 3: RIZZ MISSION ===== -->
+    <div class="page" id="page3">
+        <div class="final-container">
+            <h1 class="legendary-title">YOU'RE A LEGEND ðŸ‘‘</h1>
+            
+            <div class="mission-card">
+                <div class="mission-title">ðŸŽ¯ Mission: Impress Ink</div>
+                
+                <div class="progress-outer">
+                    <div class="progress-inner" id="progressBar">0%</div>
+                </div>
+                
+                <button class="rizz-btn" onclick="activateRizz()">
+                    ACTIVATE RIZZ MODE ðŸ’«
+                </button>
+                
+                <div class="rizz-status" id="rizzStatus">Status: Ready to deploy...</div>
+                
+                <button class="ink-btn" onclick="sendToInk()">
+                    Send Energy to Ink âœ¨
+                </button>
+            </div>
+            
+            <button class="premium-btn" onclick="goToPage(1)">
+                Restart Experience
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>âœ¨ ENERGY TRANSMITTED âœ¨</h2>
+            <p>Ink just felt a cosmic disturbance...<br>Your rizz levels are astronomical! ðŸš€ðŸ“ˆ</p>
+            <button class="premium-btn" onclick="closeModal()">Epic!</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== CUSTOM CURSOR (Desktop Only) ===== //
+        if (window.innerWidth > 768) {
+            const cursor = document.querySelector('.custom-cursor');
+            const follower = document.querySelector('.cursor-follower');
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    follower.style.left = e.clientX + 'px';
+                    follower.style.top = e.clientY + 'px';
+                }, 100);
+            });
+        }
+
+        // ===== PARTICLES ===== //
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = window.innerWidth < 768 ? 40 : 80;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== PAGE NAVIGATION ===== //
+        function goToPage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            const dots = document.querySelectorAll('.dot');
+            
+            pages.forEach(p => p.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            document.getElementById('page' + pageNum).classList.add('active');
+            dots[pageNum - 1].classList.add('active');
+        }
+
+        // ===== CAKE CUTTING GAME ===== //
+        const canvas = document.getElementById('cakeCanvas');
+        const ctx = canvas.getContext('2d');
+        let piecesCut = 0;
+        const totalPieces = 8;
+        let cakePieces = [];
+
+        // Responsive canvas
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const size = Math.min(container.clientWidth, 400);
+            canvas.style.width = size + 'px';
+            canvas.style.height = size + 'px';
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Initialize cake
+        function initCake() {
+            cakePieces = [];
+            for (let i = 0; i < totalPieces; i++) {
+                cakePieces.push({
+                    angle: (i * Math.PI * 2) / totalPieces,
+                    cut: false,
+                    hovered: false
+                });
+            }
+            drawCake();
+        }
+
+        function drawCake() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 160;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw cake pieces
+                            for (let i = 0; i < totalPieces; i++) {
+                const piece = cakePieces[i];
+                const startAngle = piece.angle;
+                const endAngle = piece.angle + (Math.PI * 2) / totalPieces;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+
+                if (piece.cut) {
+                    ctx.fillStyle = 'rgba(100, 100, 100, 0.3)';
+                } else if (piece.hovered) {
+                    ctx.fillStyle = '#FFD700';
+                } else {
+                    const colors = ['#ff6b6b', '#ee5a6f', '#c44569', '#f38181', '#ff8a80', '#ffa726', '#ffb74d', '#ffd54f'];
+                    ctx.fillStyle = colors[i];
+                }
+                
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            // Draw cake center
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 35, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFD700';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw candle
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(centerX - 4, centerY - 60, 8, 30);
+            
+            // Draw flame
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - 70);
+            ctx.lineTo(centerX - 6, centerY - 55);
+            ctx.lineTo(centerX + 6, centerY - 55);
+            ctx.closePath();
+            ctx.fillStyle = '#FFA500';
+            ctx.fill();
+        }
+
+        function getPieceAtPosition(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const canvasX = (clientX - rect.left) * scaleX;
+            const canvasY = (clientY - rect.top) * scaleY;
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const dx = canvasX - centerX;
+            const dy = canvasY - centerY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance > 160 || distance < 35) return -1;
+            
+            let angle = Math.atan2(dy, dx);
+            if (angle < 0) angle += Math.PI * 2;
+            
+            for (let i = 0; i < totalPieces; i++) {
+                const piece = cakePieces[i];
+                const endAngle = piece.angle + (Math.PI * 2) / totalPieces;
+                if (angle >= piece.angle && angle < endAngle) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        // Mouse events
+        canvas.addEventListener('mousemove', (e) => {
+            const pieceIndex = getPieceAtPosition(e.clientX, e.clientY);
+            cakePieces.forEach((p, i) => {
+                p.hovered = (i === pieceIndex && !p.cut);
+            });
+            drawCake();
+        });
+
+        canvas.addEventListener('click', (e) => {
+            cutPiece(e.clientX, e.clientY);
+        });
+
+        // Touch events
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            cutPiece(touch.clientX, touch.clientY);
+        });
+
+        function cutPiece(x, y) {
+            const pieceIndex = getPieceAtPosition(x, y);
+            if (pieceIndex !== -1 && !cakePieces[pieceIndex].cut) {
+                cakePieces[pieceIndex].cut = true;
+                piecesCut++;
+                document.getElementById('pieceCounter').textContent = `Pieces Cut: ${piecesCut} / ${totalPieces}`;
+                drawCake();
+                
+                if (piecesCut === totalPieces) {
+                    setTimeout(() => {
+                        alert('ðŸŽ‰ Cake fully cut! Time to eat! ðŸ°');
+                    }, 300);
+                }
+            }
+        }
+
+        // ===== ROAST GENERATOR ===== //
+        const roasts = [
+            "Bro survived another year without Ink noticing ðŸ’€",
+            "Still waiting for Ink to reply to that 'hey' from 6 months ago? ðŸ˜",
+            "Another year older, Ink still thinks you're 'just a friend' ðŸ¤¡",
+            "Your crush on Ink ages like fine wine... that she'll never taste ðŸ·",
+            "Happy Birthday! Ink's DMs: still on 'seen' ðŸ™ƒ",
+            "Age +1, Progress with Ink = 404 Not Found â³",
+            "One year closer to shooting your shot! (Next century maybe?) ðŸŽ¯",
+            "Your feelings for Ink: Eternal. Ink's feelings: Loading... ðŸ’«"
+        ];
+
+        let roastIndex = 0;
+
+        function changeRoast() {
+            roastIndex = (roastIndex + 1) % roasts.length;
+            document.getElementById('roastBubble').textContent = roasts[roastIndex];
+        }
+
+        // ===== RIZZ METER ===== //
+        let rizzLevel = 0;
+        const rizzMessages = [
+            "Status: Ready to deploy...",
+            "Status: Warming up the charm... ðŸ”¥",
+            "Status: Confidence rising! ðŸ’ª",
+            "Status: Rizz mode ACTIVATED! âœ¨",
+            "Status: Unstoppable energy! ðŸ˜Ž",
+            "Status: LEGENDARY STATUS ACHIEVED! ðŸ†ðŸ‘‘"
+        ];
+
+        function activateRizz() {
+            if (rizzLevel < 100) {
+                rizzLevel += 20;
+                const bar = document.getElementById('progressBar');
+                const status = document.getElementById('rizzStatus');
+                
+                bar.style.width = rizzLevel + '%';
+                bar.textContent = rizzLevel + '%';
+                
+                const msgIndex = Math.min(Math.floor(rizzLevel / 20), rizzMessages.length - 1);
+                status.textContent = rizzMessages[msgIndex];
+                
+                if (rizzLevel === 100) {
+                    createConfetti();
+                }
+            }
+        }
+
+        // ===== CONFETTI ===== //
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#FFD700', '#4ecdc4', '#ff69b4', '#9b59b6'];
+            const confettiCount = window.innerWidth < 768 ? 80 : 150;
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '8px';
+                confetti.style.height = '8px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                const duration = Math.random() * 2 + 2;
+                confetti.style.animation = `confettiFall ${duration}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), (duration + 0.5) * 1000);
+            }
+        }
+
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                to {
+                    transform: translateY(110vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ===== MODAL ===== //
+        function sendToInk() {
+            document.getElementById('modal').classList.add('active');
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // ===== INITIALIZE ===== //
+        window.onload = function() {
+            createParticles();
+            initCake();
+            createConfetti();
+        };
+    </script>
 </body>
 </html>
-                     
